@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student report</title>
+    <style>
+        *{
+            font-family: Courier;
+            color: aliceblue;
+            background-color: black;
+        }
+        h1:hover{
+            transform: scale(1.01);
+            color: rgb(255, 127, 127);
+        }
+        p:hover{
+            transform: scale(1.01);
+            color: rgb(255, 127, 127);
+        }
+        button:hover{
+            transform: scale(1.01);
+            color: rgb(221, 0, 0);
+            background-color: antiquewhite;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student report</h1>
+    <p>student of class 6</p>
+    <button id="bb">class 7 report</button>
+    <p id="a"></p>
+    <p id="b"></p>
+    <script>
+        document.getElementById("bb").onclick=function(){
+            class student{
+                constructor(name,year){
+                    this.name=name;
+                    this.year=year;
+                }
+                age(){
+                    let date = new Date();
+                    return date.getFullYear() - this.year;
+                }
+            }
+            a= new student("monkey man",2025);
+            document.getElementById("a").innerHTML="Name is " +a.name+" born in "+a.year+". he is " +a.age()+" years old.";
+            b= new student("happy cat", 1348);
+            document.getElementById("b").innerHTML = "Name is " + b.name + " born in " + b.year + ". he is " + b.age() + " years  old.";
+        }
+    </script>
+    <h1>Feedback</h1>
+    <p id="details"></p>
+    <script>
+        class Car {
+            constructor(brand){
+                this.carname=brand;
+            }
+            present(){
+                return 'feedback of monkey man: ' + this.carname;
+            }
+        }
+            class Model extends Car{
+            constructor(brand,mod){
+                super (brand);
+                this.model=mod;
+            }
+            show(){
+                return this.present()+' feedback of happy cat: ' +this.model;
+            }
+        }
+        let myCar = new Model("bad.","very_very_bad.")
+        document.getElementById("details").innerHTML= myCar.show();
+    </script>
+    <h1>interview</h1>
+    <p id="ab"></p>
+    <p id="bc"></p>
+    <p id="cd"></p>
+    <script>
+        class Student{
+            constructor(name){
+                this.studentname=name;
+            }
+            static hello(){ 
+                return "hello i am principle"
+            }
+            static welcome(x) {
+                return "hello i am " + x.studentname + " from school";
+            }
+            guy(){
+                return "welcome to our school - " + this.studentname +" says";
+            }
+        }
+        myname = new Student ("monkey man and happy cat");
+        document.getElementById("ab").innerHTML= Student.welcome(myname);
+        document.getElementById("bc").innerHTML = Student.hello();
+        document.getElementById("cd").innerHTML = myname.guy();
+    </script>
+</body>
+</html>
